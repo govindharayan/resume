@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Govind Harayan - Senior Software Engineer Resume</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #34495e;
+            --border: #d1d8e0;
+            --bg: #f5f6fa;
+            --header-grey: #e2e8f0;
+        }
+        
+        @page { size: auto; margin: 0mm; }
+
+        * { box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        /* --- EDITOR UI --- */
+        #editor-ui {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn { padding: 8px 15px; cursor: pointer; border: none; border-radius: 4px; font-weight: bold; background: var(--primary); color: white; }
+        .add-btn { background: #27ae60; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 11px; padding: 2px 6px; margin-left: 10px; display: none; }
+        .del-btn { background: #e74c3c; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 10px; padding: 1px 4px; margin-left: 8px; display: none; }
+        
+        body.edit-mode .add-btn, body.edit-mode .del-btn { display: inline-block; }
+        body.edit-mode [contenteditable="true"] { border-bottom: 1px dashed #3498db; outline: none; background: #fffde7; }
+
+        /* --- THE LAYOUT --- */
+        .paper {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            margin: auto;
+            padding: 40px;
+            border: 1px solid var(--border);
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        h1 { margin: 0; color: var(--primary); font-size: 30px; letter-spacing: 1px; text-transform: uppercase; }
+        .subtitle { font-weight: bold; color: var(--accent); margin: 5px 0; font-size: 18px; }
+        .contact { font-size: 14px; color: #555; }
+
+        section { margin-bottom: 25px; }
+        h2 {
+            font-size: 18px;
+            text-transform: uppercase;
+            background: var(--header-grey);
+            padding: 8px 15px;
+            border-left: 5px solid var(--primary);
+            margin: 15px 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .summary { font-size: 14.5px; text-align: justify; }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            font-size: 13.5px;
+        }
+        .skill-cat strong { display: block; color: var(--primary); margin-bottom: 3px; border-bottom: 1px solid #eee; }
+
+        .job { margin-bottom: 20px; }
+        .job-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 16px; color: var(--primary); }
+        .job-title { font-style: italic; color: #555; font-size: 15px; margin-bottom: 8px; border-bottom: 1px solid #f0f0f0; display: inline-block; }
+        
+        ul { margin: 10px 0; padding-left: 20px; font-size: 14px; }
+        li { margin-bottom: 5px; }
+
+        .project-item { margin-bottom: 15px; padding: 10px; border: 1px solid #f0f0f0; border-radius: 5px; }
+        .proj-name { font-weight: bold; font-size: 15px; color: var(--primary); }
+        .proj-link { font-size: 12px; color: #3498db; text-decoration: none; font-weight: bold; }
+
+        .double-col { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+
+        @media print {
+            #editor-ui, .add-btn, .del-btn { display: none !important; }
+            body { background: white; padding: 0; }
+            .paper { box-shadow: none; border: none; width: 100%; height: auto; padding: 25px; margin: 0; }
+            h2 { background: var(--header-grey) !important; }
+            [contenteditable="true"] { border: none !important; background: transparent !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="editor-ui">
+    <button class="btn" onclick="document.body.classList.toggle('edit-mode')">Toggle Edit Mode</button>
+    <button class="btn" onclick="window.print()" style="background:#34495e">Print PDF</button>
+</div>
+
+<div class="paper">
+    <header>
+        <h1 contenteditable="true">GOVIND HARAYAN</h1>
+        <div class="subtitle" contenteditable="true">Software Engineer | Backend & AI Automation Specialist</div>
+        <div class="contact">
+            <span contenteditable="true">Mumbai, India | +91 8898457888 | harayangovind@gmail.com</span>
+        </div>
+    </header>
+
+    <section>
+        <h2>Professional Profile</h2>
+        <div class="summary" contenteditable="true">
+            Highly versatile Software Engineer with <strong>2 years and 10 months</strong> of experience specializing in Backend Development, Database Management, and Enterprise-level Automation. Expert in building RESTful APIs and business logic for high-stakes industries (Manufacturing, Retail, Homebuilders). Proven record of reducing manual labor by 90% through custom <strong>Playwright</strong> frameworks. Adept at integrating <strong>Generative AI (Gemini)</strong> into automation workflows and maintaining complex <strong>JavaScript/Java</strong> hybrid environments.
+        </div>
+    </section>
+
+    <section>
+        <h2>Technical Core Competencies</h2>
+        <div class="skills-grid">
+            <div class="skill-cat">
+                <strong>Backend & Languages</strong>
+                <span contenteditable="true">Node.js, Express, JavaScript (ES6+ / Rhino JS), Java, Python, C++, Shell Scripting (Bash).</span>
+            </div>
+            <div class="skill-cat">
+                <strong>Automation & AI</strong>
+                <span contenteditable="true">Playwright, Selenium, Generative AI Integration (Gemini/GPT APIs), Prompt Engineering, Cron Jobs.</span>
+            </div>
+            <div class="skill-cat">
+                <strong>Databases & Infrastructure</strong>
+                <span contenteditable="true">PostgreSQL, MySQL, MongoDB (NoSQL), Data Modelling, Git, Docker, Linux Terminal, Postman.</span>
+            </div>
+            <div class="skill-cat">
+                <strong>Frontend & Modern Web</strong>
+                <span contenteditable="true">React.js (Hooks, Redux Toolkit), Tailwind CSS, HTML5, CSS3, Responsive Design.</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Professional Experience <button class="add-btn" onclick="addJob()">+ Add Job</button></h2>
+        <div id="experience-area">
+            <div class="job">
+                <div class="job-header">
+                    <span contenteditable="true">Vistaar Technologies</span>
+                    <span contenteditable="true">June 2023 — Present (2.10 Years)</span>
+                </div>
+                <div class="job-title" contenteditable="true">Software Engineer (Backend & Automation Lead)</div>
+                <ul>
+                    <li><span contenteditable="true"><strong>API & Logic:</strong> Designed and implemented robust REST APIs and server-side logic (JavaScript/Java) for a Leading US Homebuilder's pricing workbench.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                    <li><span contenteditable="true"><strong>PPM & Office Automation:</strong> Engineered custom Playwright scripts to automate solution deployments and Project Portfolio Management (PPM) tasks, saving 40+ hours per month.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                    <li><span contenteditable="true"><strong>Internal HRMS Tool:</strong> Built an automated system using Playwright and Python to sync employee work logs with <strong>Spine HRMS</strong>, eliminating manual entry.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                    <li><span contenteditable="true"><strong>Database Management:</strong> Managed PostgreSQL schemas and optimized queries for AI-driven pricing pilots for global manufacturing giants.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                    <li><span contenteditable="true"><strong>System Automation:</strong> Created failure detection cron jobs, daily work status trackers, and notification engines with DB-driven templates.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                    <li><span contenteditable="true"><strong>Deployment & DevOps:</strong> Authored Shell scripts for automating deployments and integrated third-party frameworks into internal team workflows.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                    <li><span contenteditable="true"><strong>Collaboration & Mentorship:</strong> Developed mobile workflow screens with RBAC and conducted KT sessions for new joiners on backend architecture.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                </ul>
+                <button class="add-btn" onclick="addPoint(this)">+ Add Point</button>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Technical Projects <button class="add-btn" onclick="addProject()">+ Add Project</button></h2>
+        <div id="project-area">
+            <div class="project-item">
+                <span class="proj-name" contenteditable="true">AI-Powered Content/Data Generator (Playwright & Gemini)</span>
+                <ul>
+                    <li><span contenteditable="true">Built a high-scale automation app that interfaces with <strong>Gemini AI</strong> to process bulk input lists and generate structured data outputs based on custom prompts.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                    <li><span contenteditable="true">Implemented prompt engineering logic to ensure data accuracy and formatted output for downstream business processes.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                </ul>
+                <button class="add-btn" onclick="addPoint(this)">+ Add Point</button>
+            </div>
+            <div class="project-item">
+                <span class="proj-name" contenteditable="true">E-Pariksha (Online Examination Simulator)</span> | 
+                <a href="https://govindharayan.github.io/gh_exam_simulator/" class="proj-link" contenteditable="true">Live Demo Link</a>
+                <ul>
+                    <li><span contenteditable="true">Developed a secure, full-stack examination portal; awarded <strong>2nd Prize</strong> in IMPERIA Intercollegiate Project Competition.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                </ul>
+                <button class="add-btn" onclick="addPoint(this)">+ Add Point</button>
+            </div>
+            <div class="project-item">
+                <span class="proj-name" contenteditable="true">Modern Food-Ordering App (MERN)</span>
+                <ul>
+                    <li><span contenteditable="true">Built a high-performance React application featuring Shimmer UI, Debouncing, and Lazy Loading (Inspired by Namaste React).</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                </ul>
+                <button class="add-btn" onclick="addPoint(this)">+ Add Point</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="double-col">
+        <section>
+            <h2>Certifications <button class="add-btn" onclick="addItem('cert-list')">+</button></h2>
+            <ul id="cert-list">
+                <li><span contenteditable="true"><strong>Namaste React:</strong> Advanced Patterns & Hooks.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                <li><span contenteditable="true"><strong>Angela Yu Bootcamp:</strong> Full-Stack MERN Mastery.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                <li><span contenteditable="true"><strong>NPTEL (IIT):</strong> Python, Java, and DSA.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Awards & Languages <button class="add-btn" onclick="addItem('award-list')">+</button></h2>
+            <ul id="award-list">
+                <li><span contenteditable="true"><strong>State Scholarship:</strong> Awarded by MLA Hitendra Thakur.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                <li><span contenteditable="true"><strong>MTS Exam:</strong> District Rank 6 (Scholarship).</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                <li><span contenteditable="true"><strong>Rap Challenge:</strong> Gold Medal (Creative Writing).</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+                <li><span contenteditable="true"><strong>Languages:</strong> Japanese & Korean (Basic); English, Hindi, Marathi.</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+<script>
+    function addPoint(btn) {
+        const ul = btn.previousElementSibling;
+        const li = document.createElement('li');
+        li.innerHTML = '<span contenteditable="true">New contribution...</span><button class="del-btn" onclick="this.parentElement.remove()">x</button>';
+        ul.appendChild(li);
+    }
+    function addItem(id) {
+        const ul = document.getElementById(id);
+        const li = document.createElement('li');
+        li.innerHTML = '<span contenteditable="true">New item...</span><button class="del-btn" onclick="this.parentElement.remove()">x</button>';
+        ul.appendChild(li);
+    }
+    function addJob() {
+        const html = `
+            <div class="job">
+                <div class="job-header"><span contenteditable="true">New Company</span><span contenteditable="true">Dates</span></div>
+                <div class="job-title" contenteditable="true">Role Title</div>
+                <ul><li><span contenteditable="true">Achievement detail...</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li></ul>
+                <button class="add-btn" onclick="addPoint(this)">+ Add Point</button>
+            </div>`;
+        document.getElementById('experience-area').insertAdjacentHTML('beforeend', html);
+    }
+    function addProject() {
+        const html = `
+            <div class="project-item">
+                <span class="proj-name" contenteditable="true">New Project</span> | <span class="proj-link" contenteditable="true">Link</span>
+                <ul><li><span contenteditable="true">Project detail...</span><button class="del-btn" onclick="this.parentElement.remove()">x</button></li></ul>
+                <button class="add-btn" onclick="addPoint(this)">+ Add Point</button>
+            </div>`;
+        document.getElementById('project-area').insertAdjacentHTML('beforeend', html);
+    }
+</script>
+
+</body>
+</html>
